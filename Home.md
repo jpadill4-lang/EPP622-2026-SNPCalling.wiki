@@ -651,7 +651,7 @@ From `this folder` that holds all my analysis, here is the directory structure (
 
 | Sample | Filter | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | raw || 4,875|0|125|1.0000|0.9750|
+| A | raw |4,875|0|125|1.0000|0.9750|0.9873|
 | A | gentle |4,875|0|125|1.000|0.9750|0.9873|
 | A | strict |4,875|0|125|1.0000|0.9750|0.9873|
 | B | raw |4,422|23|578|0.9948|0.8844|0.9364|
@@ -670,9 +670,15 @@ Minimum one paragraph each.
 
 > How did samples differ from each other in read count versus in read quality? Why does each matter for SNP calling?
 
+The samples differed in read count very little overall. The most obvious exception to this is B 1.3M reads less than the other three. Sample C ended up have a higher percentage of duplication than the others, being 1.2%. This can be explained by the fact that this sample also had the highest amount of the adapter. Sample D had lower quality as the sequence got longer, which is not uncommon for the last sample in a long list of samples. This context is important to understand why there might be a lower quality. This matters for SNP quality because this information is crucial to understanding which are genuine mutations that a researcher may want to write about, versus a potential common error.
+
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
 
+The relative merits of filtering is the ability to differentiate the unintentional errors that are bound to occur when working with biological systems. While the drawbacks depend on how aggressive your filtering is, as if you are too aggressive you run the risk that of losing some of the interesting layers to your data that may be on the border of your filters. The original quality issues were not relevant after the filtering, and false negatives went down by a lot, but it gave us significantly less data to work with. Its a good idea with longer reads and when you really cannot afford having false positives, while if you already have short reads and you want to get rid of false positives.
+
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
+
+
 
 ## AI Analysis - Pipeline Audit
 
