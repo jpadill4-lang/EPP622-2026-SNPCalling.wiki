@@ -10,9 +10,9 @@
 
 Your Name: Jacob Padilla
 
-Server: -
+Server: - jpadill4
 
-Repository URL: - 
+Repository URL: - https://github.com/jpadill4-lang/EPP622-2026-SNPCalling/wiki/Home/
 
 ## Setup
 
