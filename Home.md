@@ -204,13 +204,121 @@ For each sample, report R1 + R2. Use the reference genome size above to calculat
 Comments 
 
 ```
-commands
+#now time for bwamem2! lets make some directories and cd into them, like last time!
+mkdir 03_bwamem2
+cd 03_bwamem2
+
+#don't forget to symlink the reference genome and index it!
+ln -s /lustre/isaac24/proj/UTK0505/jpadill4/test2/ref/ref/sacCer3.fa* .
+bwa-mem2 index sacCer3.fa
+
+#if you don't have to index, you can just symlink the trimmed fastq files into this directory and run bwa-mem2 on them.
+ln -s /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/02_fastp/*trimmed.fastq.gz .
+
+#back to the fun part! We could run bwa-mem2 on each sample individually, like this, but a loop is much more efficient for larger datasets.
+bwa-mem2 mem \
+sacCer3.fa \
+ Sample_A_R1.trimmed.fastq.gz \
+ Sample_A_R2.trimmed.fastq.gz \
+ > Sample_A.sam
+
+bwa-mem2 mem \
+sacCer3.fa \
+ Sample_B_R1.trimmed.fastq.gz \
+ Sample_B_R2.trimmed.fastq.gz \
+ > Sample_B.sam
+
+ bwa-mem2 mem \
+sacCer3.fa \
+ Sample_C_R1.trimmed.fastq.gz \
+ Sample_C_R2.trimmed.fastq.gz \
+ > Sample_C.sam
+
+ bwa-mem2 mem \
+sacCer3.fa \
+ Sample_D_R1.trimmed.fastq.gz \
+ Sample_D_R2.trimmed.fastq.gz \
+ > Sample_D.sam
+
+ bwa-mem2 mem \
+-t 2 \
+sacCer3.fa \
+Sample_A_R1.trimmed.fastq.gz \
+Sample_A_R2.trimmed.fastq.gz \
+| \
+samtools sort \
+-@ 2 \
+-o Sample_A.sorted.bam \
+
+#Now we can Loop over every trimmed R1 file.
+for R1 in /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/03_bwamem2/*_R1.trimmed.fastq.gz
+do
+    # Get R2 name by switching R1 with R2, retaining the full path
+    R2="${R1/_R1/_R2}"
+
+    # Find the short sample name - no path
+    # first, extract the filename from a full file path.
+    # The ## tells Bash to find the longest possible match from
+    # the beginning of the string and delete it.
+    # The */ matches any text ending with a forward slash.
+    Sample_="${R1##*/}"
+    # second, remove _R1.trimmed.fastq.gz from the file name
+   Sample_="${Sample_%_R1.trimmed.fastq.gz}"
+
+    echo "$R1"
+    echo "$R2"
+    echo "$Sample_"
+
+    bwa-mem2 mem \
+        sacCer3.fa \
+        -t 2 \
+        $R1 \
+        $R2 \
+      | samtools sort \
+        -@ 2 \
+        -o $Sample_.sorted.bam \
+        -
+
+    ## Build an index
+    samtools index "$Sample_.sorted.bam"
+
+done
+
+for r1 in *_R1.trimmed.fastq.gz; do
+    # Extract the unique sample base name (e.g., 21_FP_OH_FSB_F_10)
+    sample=$(basename "$r1" _R1.trimmed.fastq.gz)
+    
+    echo "Processing sample: $sample"
+    
+    # Run the alignment and pipe directly to sorted BAM
+    bwa-mem2 mem \
+        -t 2 \
+        Sample_A_* \
+        "${sample}_R1.trimmed.fastq.gz" \
+        "${sample}_R2.trimmed.fastq.gz" \
+    | samtools sort \
+        -@ 2 \
+        -o "${sample}.sorted.bam" \
+        -
+done
+
+for bamfile in *bam
+do
+	# The ${VAR%pattern} syntax removes "pattern" from the END of the value.
+	SAMPLE=${bamfile%.sorted.bam}
+	echo $SAMPLE
+
+	samtools stats -@ 2 $bamfile > $SAMPLE.stats.txt
+	samtools flagstat -@ 2 $bamfile > $SAMPLE.flagstat.txt
+	samtools coverage $bamfile > $SAMPLE.coverage.txt
+
+done
 ```
 
 
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path and name: `scp jpadill4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/03_bwamem2/multiqc_report.html .`
 
 | Sample | % mapped | % properly paired | Mean depth |
 | --- | --- | --- | --- |
