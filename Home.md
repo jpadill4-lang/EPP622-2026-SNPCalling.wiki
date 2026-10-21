@@ -17,6 +17,20 @@ Repository URL: -
 ## Setup
 
 Create directory and symbolically link provided files.
+   #first check if the files are there
+    for file in /lustre/isaac24/proj/UTK0505/jpadill4/test2/reads/reads/*fastq.gz
+    do
+        echo $file
+    done
+
+mkdir /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses
+mkdir /lustre/isaac24/proj/UTK0505/jpadill4/test2/check
+mkdir /lustre/isaac24/proj/UTK0505/jpadill4/test2/reads
+mkdir /lustre/isaac24/proj/UTK0505/jpadill4/test2/ref
+#symlink the provided information into your diretories!
+ln -s /lustre/isaac24/proj/UTK0505/test2/ref
+ln -s /lustre/isaac24/proj/UTK0505/test2/check
+ln -s /lustre/isaac24/proj/UTK0505/test2/reads
 
 ```bash
 commands
