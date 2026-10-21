@@ -43,7 +43,7 @@ ln -s /lustre/isaac24/proj/UTK0505/test2/reads
 Comments 
 
 ```
-# now make your directory and cd into it
+#now make your directory for your fastqc and cd into it
 cd /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses
 mkdir 01_fastqc
 cd 01_fastqc
@@ -58,7 +58,7 @@ fastqc ../../reads/reads/Sample_A_R1.fastq.gz -o Sample_A_R1/
 #we can start off with one
 scp jpadill4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/01_fastqc/Sample_A_R1/\*html .
 
-# then our loop to run all of them through fastqc, and then multiqc to summarize the results
+#then our loop to run all of them through fastqc, and then multiqc to summarize the results
 for file in *fastq.gz
 do
     fastqc -t 2 $file
