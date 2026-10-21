@@ -369,13 +369,35 @@ Gentle: exclude variants with a QUAL less than 20 or less than 5 total read dept
 Stringent: exclude variants with a QUAL less than 30 or less than 10 total read depth across all samples or a site level mapping quality (root mean square) of less than 40
 
 ```bash
-#filtering gentle
-#filtering stringent
+#gentle filtering
+bcftools filter -e 'QUAL < 20 || INFO/DP < 5' -O b -o gentle_filtered.bcf sacCer3_multisample_variants.bcf.gz
+
+#stringent filtering
+bcftools filter -e 'QUAL < 30 || INFO/DP < 10 || INFO/MQ < 40' -O v -o stringent_filtered.bcf sacCer3_multisample_variants.bcf.gz
+
 ```
 
 ```bash
-# bcftools stats on gentle
-# bcftools stats on stringent
+bcftools view gentle_filtered.bcf | less -S
+bcftools view stringent_filtered.bcf | less -S
+
+ls ../03_bwamem2/*bam > bam_list.txt
+
+bcftools mpileup \
+  -Ou \
+  -q 5 \
+  -b bam_list.txt \
+  -f /lustre/isaac24/proj/UTK0505/jpadill4/test2/ref/ref/sacCer3.fa \
+  -a AD,ADF,ADR,DP,SP | \
+bcftools call \
+  -m \
+  -v \
+  -Oz \
+  -o module2_data.raw.vcf.gz 
+
+bcftools stats  module2_data.raw.vcf.gz > module2_data.raw.stats.txt
+bcftools filter -i 'TYPE="snp" & INFO/MQ>=40 & FORMAT/DP>=10' -o module2_data.filteredMQ40DP10.vcf.gz module2_data.raw.vcf.gz
+bcftools stats module2_data.filteredMQ40DP10.vcf.gz > module2_data.filteredMQ40DP10.stats.txt
 ```
 
 ### Results
