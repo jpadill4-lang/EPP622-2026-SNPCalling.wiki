@@ -322,10 +322,10 @@ MultiQC report path and name: `scp jpadill4@login.isaac.utk.edu:/lustre/isaac24/
 
 | Sample | % mapped | % properly paired | Mean depth |
 | --- | --- | --- | --- |
-| A | \- | \- | \- |
-| B | \- | \- | \- |
-| C | \- | \- | \- |
-| D | \- | \- | \- |
+| A | 100% | 100% | 20.0x |
+| B | 100%| 100% | 4.0x |
+| C | 100% | 100%| 16.5x |
+| D | 100% | 100% | 19.1x |
 
 ## Step 4: Variant Calling (bcftools mpileup + call)
 
@@ -334,12 +334,29 @@ MultiQC report path and name: `scp jpadill4@login.isaac.utk.edu:/lustre/isaac24/
 Comments 
 
 ```
-commands
+#make sure to instal and activate bcftools in your conda environment before running the next steps!
+conda install bioconda::bcftools
+
+cd /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/ 
+mkdir 04_bcftools
+cd 04_bcftools
+
+bcftools mpileup \
+  -f /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/03_bwamem2/sacCer3.fa \
+  -a AD,ADF,ADR,DP,SP \     
+  -q 5 \
+  -d 250 \
+  -Ou \
+  ../03_bwamem2/*.sorted.bam \
+| bcftools call \
+  -mv \
+  -Oz \
+  -o sacCer3_multisample_variants.bcf.gz
 ```
 
 ### Results
 
-bcftools stats report path and name: `_______`
+bcftools stats report path and name: `/lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/03_bwamem2/acCer3_multisample_variants.bcf.gz`
 
 ## Step 5: Filtering (bcftools filter)
 
