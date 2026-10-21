@@ -370,7 +370,7 @@ Stringent: exclude variants with a QUAL less than 30 or less than 10 total read 
 
 ```bash
 #gentle filtering
-bcftools filter -e 'QUAL < 20 || INFO/DP < 5' -O b -o gentle_filtered.bcf sacCer3_multisample_variants.bcf.gz
+bcftools filter -e 'QUAL < 20 || INFO/DP < 5' -O v -o gentle_filtered.bcf sacCer3_multisample_variants.bcf.gz
 
 #stringent filtering
 bcftools filter -e 'QUAL < 30 || INFO/DP < 10 || INFO/MQ < 40' -O v -o stringent_filtered.bcf sacCer3_multisample_variants.bcf.gz
@@ -429,6 +429,14 @@ ln -s /lustre/isaac24/proj/UTK0505/jpadill4/test2/check/check/evaluate_snps_v4.p
 python3 evaluate_snps_v4.py \
     --truth truth_snps.vcf --calls module2_data.raw.vcf.gz \
     --all-samples --tag strict --outdir outdir
+
+python3 evaluate_snps_v4.py \
+    --truth truth_snps.vcf --calls module2_data.raw.vcf.gz \
+    --all-samples --tag gentle --outdir outdir
+
+python3 evaluate_snps_v4.py \
+    --truth truth_snps.vcf --calls module2_data.raw.vcf.gz \
+    --all-samples --tag raw --outdir outdir
 ```
 
 ```
@@ -643,17 +651,17 @@ From `this folder` that holds all my analysis, here is the directory structure (
 
 | Sample | Filter | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | raw | \- | \- | \- | \- | \- | \- |
-| A | gentle | | \- | \- | \- | \- | \- |
-| A | strict |4,875| 0 |125|1.0000|0.9750|0.9873|
-| B | raw | \- | \- | \- | \- | \- | \- |
-| B | gentle | \- | \- | \- | \- | \- | \- |
+| A | raw || 4,875|0|125|1.0000|0.9750|
+| A | gentle |4,875|0|125|1.000|0.9750|0.9873|
+| A | strict |4,875|0|125|1.0000|0.9750|0.9873|
+| B | raw |4,422|23|578|0.9948|0.8844|0.9364|
+| B | gentle |4,422|23|578|0.9948|0.8844|0.9364|
 | B | strict |4,422| 23|578|0.9948|0.8844| 0.9364|
-| C | raw | \- | \- | \- | \- | \- | \- |
-| C | gentle | \- | \- | \- | \- | \- | \- |
+| C | raw |4,871|2|129|0.9996| 0.9742|0.9867|
+| C | gentle |4,871|2|129|0.9996|0.9742|0.9867|
 | C | strict |4,871|2||129|0.9996|0.9867|
-| D | raw | \- | \- | \- | \- | \- | \- |
-| D | gentle | \- | \- | \- | \- | \- | \- |
+| D | raw |4,858|14|142|0.9971|0.9716|0.9842|
+| D | gentle |4,858|14|142|0.9971|0.9716|0.9842|
 | D | strict |4,858|14|142|0.9971|0.9716|0.9842|
 
 ## Assignment Analysis - Questions to answer
