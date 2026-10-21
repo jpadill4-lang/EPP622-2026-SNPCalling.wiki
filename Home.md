@@ -644,17 +644,17 @@ From `this folder` that holds all my analysis, here is the directory structure (
 | Sample | Filter | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | raw | \- | \- | \- | \- | \- | \- |
-| A | gentle | \- | \- | \- | \- | \- | \- |
-| A | strict | \- | \- | \- | \- | \- | \- |
+| A | gentle | | \- | \- | \- | \- | \- |
+| A | strict |4,875| 0 |125|1.0000|0.9750|0.9873|
 | B | raw | \- | \- | \- | \- | \- | \- |
 | B | gentle | \- | \- | \- | \- | \- | \- |
-| B | strict | \- | \- | \- | \- | \- | \- |
+| B | strict |4,422| 23|578|0.9948|0.8844| 0.9364|
 | C | raw | \- | \- | \- | \- | \- | \- |
 | C | gentle | \- | \- | \- | \- | \- | \- |
-| C | strict | \- | \- | \- | \- | \- | \- |
+| C | strict |4,871|2||129|0.9996|0.9867|
 | D | raw | \- | \- | \- | \- | \- | \- |
 | D | gentle | \- | \- | \- | \- | \- | \- |
-| D | strict | \- | \- | \- | \- | \- | \- |
+| D | strict |4,858|14|142|0.9971|0.9716|0.9842|
 
 ## Assignment Analysis - Questions to answer
 
