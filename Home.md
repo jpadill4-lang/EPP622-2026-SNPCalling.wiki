@@ -684,20 +684,26 @@ The relative merits of filtering is the ability to differentiate the unintention
 
 This is an evaluation of the pipeline you generated at the beginning of the learning module. Provide full sentences and thoughtful rationale.
 
-Model used:
+Model used: Gemini 3.6 Flash
 
-Date generated:
+Date generated: September 15, 2026
 
-Exact prompt:
+Exact prompt: write me a complete short-read SNP calling pipeline for a haploid fungal genome, starting from paired FASTQ and ending at a filtered VCF. 
 
 Minimum one paragraph each.
 
 > Three things it got right.
 
+This AI model got many things right! The main difference is in studying haploids versus diploids which is part of the reason why the code may be a bit different, but there are a lot of more minor differences. One of the things that the AI got right was to begin with creating the directories, even though the directories were named a lot differently. The AI better than me with the SAM and BAM files, the AI used much cleaner pathways in order to create an even more approachable SAM and BAM file pathway. Another thing that the AI got correct was the the vcf filtering as it very clearly went through and used the correct commands to attain a very similar response as I did. 
+
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
 
+There was a lot that I did not understand, mostly due to my strict adherence to the labs in class and general lack of proficiency with the subject. But to call out three specific things should not be too challenging. There seems to be a general lack of loops within the code which in turn affects the structure of the code, like in the case of the fastp code it is really challenging to for me to follow due to being so different from our lab's code. There is also the additional factor of me not understanding why the AI agent chose to index the samples when it did, as I just indexed it as soon as possible, while I presume the AI agent specifically only did it before it was crucial to the project. The other aspect of this code that I found confusing was the SAM and BAM files area, as I did personally struggle with it already, but seeing it put in this format only served to further entrench my confusion. 
+
 > How specifically would you assess the results of this pipeline for accuracy?
+I would personally use the code that I just produced in order to asses the results of this pipeline for accuracy., but if this was not available to do so, 
 
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
+I actually had this exact question proposed to me in the form of a statement by another anthropology student! My answer then is very similar to my answer today, and that is a general necessity for discipline literacy. A lack of an ability to understand what our code says and does, makes error checking much harder. Additionally no AI model is perfect and if a common mistake is made enough times, the AI system may accept false facts as true. This said, it becomes even more important if one want's to be able to make their own programs that can be the next big thing, without this crucial foundation any further developments one desires to make 
