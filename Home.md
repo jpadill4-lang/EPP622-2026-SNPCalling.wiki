@@ -102,10 +102,10 @@ For each sample, report R1 + R2.
 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
-| A | \~800k| \12.1Mb| \good |
-| B | \~150k| \11.8Mb| \4.0x |
-| C | \~800k| \12.1Mb| \ good|
-| D | \~800k | \12.1Mb| \mean quality is lower than others 21.3 |
+| A | ~800k| 12.1Mb| good |
+| B | ~150k| 11.8Mb| \mean coverage is lower than others 4.0x |
+| C | ~800k| 12.1Mb|  good|
+| D | ~800k | 12.1Mb| mean quality is lower than others 21.3 |
 
 ## Step 2: Read Trimming and Filtering (fastp)
 
@@ -118,7 +118,60 @@ ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc
 Comments 
 
 ```
-commands
+cd /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses
+mkdir 02_fastp
+cd /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/02_fastp/
+ln -s ../../reads/reads/*gz .
+mkdir fastp_trimmed
+
+zcat Sample_A_R2.fastq.gz | head -n 16
+
+## Run all files through fastp
+for R1 in *_R1.fastq.gz
+do
+    basename=$(echo "$R1" | sed 's/_R1.fastq.gz//')
+    echo $R1
+    echo $basename
+done
+
+## Run all files through fastp
+for R1 in *_R1.fastq.gz
+do
+    basename=$(echo "$R1" | xargs basename | sed 's/_R1.fastq.gz//')
+    echo $R1
+    echo $basename
+
+
+    echo "fastp   --in1 ${basename}_R1.fastq.gz \
+        --out1 ${basename}_R1.trimmed.fastq.gz \
+        --in2 ${basename}_R2.fastq.gz \
+        --out2 ${basename}_R2.trimmed.fastq.gz \
+        --detect_adapter_for_pe \
+        --thread 2 \
+        --json ${basename}.fastp.json \
+        --html ${basename}.fastp.html
+    "
+done
+
+# now you can run all files through fastp
+for R1 in *_R1.fastq.gz
+ do
+    basename=$(echo "$R1" | sed 's/_R1.fastq.gz//')
+    echo $R1
+    echo $basename
+
+
+    fastp   --in1 ${basename}_R1.fastq.gz \
+        --out1 ${basename}_R1.trimmed.fastq.gz \
+        --in2 ${basename}_R2.fastq.gz \
+        --out2 ${basename}_R2.trimmed.fastq.gz \
+        --detect_adapter_for_pe \
+        --thread 2 \
+        --json ${basename}.fastp.json \
+        --html ${basename}.fastp.html
+    
+done
+
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
