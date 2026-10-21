@@ -402,9 +402,10 @@ bcftools stats module2_data.filteredMQ40DP10.vcf.gz > module2_data.filteredMQ40D
 
 ### Results
 
-bcftools stats report path and name for gentle filtering: `_______`
+bcftools stats report path and name for gentle filtering: `scp jpadill4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/04_bcftools/gentle_filtered.bcf .`
 
-bcftools stats report path and name: for stringent filtering: `_______`
+bcftools stats report path and name: for stringent filtering: `scp jpadill4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/04_bcftools/stringent_filtered.bcf .`
+
 
 | VCF | number of SNPs |
 | --- | --- |
@@ -421,8 +422,12 @@ Link to the provided evaluate_snps_v4.py and truth_snps.vcf. Find the precision,
 Example of how to run evaluate_snps_v4.py:
 
 ```bash
+doneref/evaluate_snps_v4.py .
+ln -s /lustre/isaac24/proj/UTK0505/jpadill4/test2/check/check/truth_snps.vcf .
+ln -s /lustre/isaac24/proj/UTK0505/jpadill4/test2/check/check/evaluate_snps_v4.py .
+
 python3 evaluate_snps_v4.py \
-    --truth truth_snps.vcf --calls <yourvcffile> \
+    --truth truth_snps.vcf --calls module2_data.raw.vcf.gz \
     --all-samples --tag strict --outdir outdir
 ```
 
@@ -436,6 +441,202 @@ From `this folder` that holds all my analysis, here is the directory structure (
 
 ```
 #output of tree command:
+.
+├── analyses
+│   ├── 01_fastqc
+│   │   ├── Sample_A_R1
+│   │   │   ├── Sample_A_R1_fastqc.html
+│   │   │   └── Sample_A_R1_fastqc.zip
+│   │   └── Sample_A_R1_fastqc.html
+│   ├── 02_fastp
+│   │   ├── fastp_trimmed
+│   │   ├── multiqc_data
+│   │   │   ├── fastp_filtered_reads_plot.txt
+│   │   │   ├── fastp-insert-size-plot.txt
+│   │   │   ├── fastp-seq-content-gc-plot_Read_1_After_filtering.txt
+│   │   │   ├── fastp-seq-content-gc-plot_Read_1_Before_filtering.txt
+│   │   │   ├── fastp-seq-content-gc-plot_Read_2_After_filtering.txt
+│   │   │   ├── fastp-seq-content-gc-plot_Read_2_Before_filtering.txt
+│   │   │   ├── fastp-seq-content-n-plot_Read_1_After_filtering.txt
+│   │   │   ├── fastp-seq-content-n-plot_Read_1_Before_filtering.txt
+│   │   │   ├── fastp-seq-content-n-plot_Read_2_After_filtering.txt
+│   │   │   ├── fastp-seq-content-n-plot_Read_2_Before_filtering.txt
+│   │   │   ├── fastp-seq-quality-plot_Read_1_After_filtering.txt
+│   │   │   ├── fastp-seq-quality-plot_Read_1_Before_filtering.txt
+│   │   │   ├── fastp-seq-quality-plot_Read_2_After_filtering.txt
+│   │   │   ├── fastp-seq-quality-plot_Read_2_Before_filtering.txt
+│   │   │   ├── llms-full.txt
+│   │   │   ├── multiqc_citations.txt
+│   │   │   ├── multiqc_data.json
+│   │   │   ├── multiqc_fastp.txt
+│   │   │   ├── multiqc_general_stats.txt
+│   │   │   ├── multiqc.log
+│   │   │   ├── multiqc.parquet
+│   │   │   ├── multiqc_software_versions.txt
+│   │   │   └── multiqc_sources.txt
+│   │   ├── multiqc_report.html
+│   │   ├── Sample_A.fastp.html
+│   │   ├── Sample_A.fastp.json
+│   │   ├── Sample_A_R1.fastq.gz -> ../../reads/reads/Sample_A_R1.fastq.gz
+│   │   ├── Sample_A_R1.trimmed.fastq.gz
+│   │   ├── Sample_A_R2.fastq.gz -> ../../reads/reads/Sample_A_R2.fastq.gz
+│   │   ├── Sample_A_R2.trimmed.fastq.gz
+│   │   ├── Sample_B.fastp.html
+│   │   ├── Sample_B.fastp.json
+│   │   ├── Sample_B_R1.fastq.gz -> ../../reads/reads/Sample_B_R1.fastq.gz
+│   │   ├── Sample_B_R1.trimmed.fastq.gz
+│   │   ├── Sample_B_R2.fastq.gz -> ../../reads/reads/Sample_B_R2.fastq.gz
+│   │   ├── Sample_B_R2.trimmed.fastq.gz
+│   │   ├── Sample_C.fastp.html
+│   │   ├── Sample_C.fastp.json
+│   │   ├── Sample_C_R1.fastq.gz -> ../../reads/reads/Sample_C_R1.fastq.gz
+│   │   ├── Sample_C_R1.trimmed.fastq.gz
+│   │   ├── Sample_C_R2.fastq.gz -> ../../reads/reads/Sample_C_R2.fastq.gz
+│   │   ├── Sample_C_R2.trimmed.fastq.gz
+│   │   ├── Sample_D.fastp.html
+│   │   ├── Sample_D.fastp.json
+│   │   ├── Sample_D_R1.fastq.gz -> ../../reads/reads/Sample_D_R1.fastq.gz
+│   │   ├── Sample_D_R1.trimmed.fastq.gz
+│   │   ├── Sample_D_R2.fastq.gz -> ../../reads/reads/Sample_D_R2.fastq.gz
+│   │   └── Sample_D_R2.trimmed.fastq.gz
+│   ├── 03_bwamem2
+│   │   ├── multiqc_data
+│   │   │   ├── llms-full.txt
+│   │   │   ├── multiqc_citations.txt
+│   │   │   ├── multiqc_data.json
+│   │   │   ├── multiqc_general_stats.txt
+│   │   │   ├── multiqc.log
+│   │   │   ├── multiqc.parquet
+│   │   │   ├── multiqc_samtools_coverage.txt
+│   │   │   ├── multiqc_samtools_flagstat.txt
+│   │   │   ├── multiqc_samtools_stats.txt
+│   │   │   ├── multiqc_software_versions.txt
+│   │   │   ├── multiqc_sources.txt
+│   │   │   ├── samtools_alignment_plot.txt
+│   │   │   ├── samtools-coverage_Bases.txt
+│   │   │   ├── samtools-coverage_BQ.txt
+│   │   │   ├── samtools-coverage_Coverage.txt
+│   │   │   ├── samtools-coverage_Mean_depth.txt
+│   │   │   ├── samtools-coverage_MQ.txt
+│   │   │   ├── samtools-coverage_Reads.txt
+│   │   │   ├── samtools-coverage-table.txt
+│   │   │   ├── samtools-flagstat-pct-table.txt
+│   │   │   ├── samtools-flagstat-table.txt
+│   │   │   ├── samtools_insert_size.txt
+│   │   │   └── samtools-stats-dp.txt
+│   │   ├── multiqc_report.html
+│   │   ├── sacCer3.fa -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/ref/ref/sacCer3.fa
+│   │   ├── sacCer3.fa.0123
+│   │   ├── sacCer3.fa.amb
+│   │   ├── sacCer3.fa.ann
+│   │   ├── sacCer3.fa.bwt.2bit.64
+│   │   ├── sacCer3.fa.fai -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/ref/ref/sacCer3.fa.fai
+│   │   ├── sacCer3.fa.pac
+│   │   ├── Sample_A.coverage.txt
+│   │   ├── Sample_A.flagstat.txt
+│   │   ├── Sample_A_R1.trimmed.fastq.gz -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/02_fastp/Sample_A_R1.trimmed.fastq.gz
+│   │   ├── Sample_A_R2.trimmed.fastq.gz -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/02_fastp/Sample_A_R2.trimmed.fastq.gz
+│   │   ├── Sample_A.sam
+│   │   ├── Sample_A.sorted.bam
+│   │   ├── Sample_A.sorted.bam.bai
+│   │   ├── Sample_A.stats.txt
+│   │   ├── Sample_B.coverage.txt
+│   │   ├── Sample_B.flagstat.txt
+│   │   ├── Sample_B_R1.trimmed.fastq.gz -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/02_fastp/Sample_B_R1.trimmed.fastq.gz
+│   │   ├── Sample_B_R2.trimmed.fastq.gz -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/02_fastp/Sample_B_R2.trimmed.fastq.gz
+│   │   ├── Sample_B.sam
+│   │   ├── Sample_B.sorted.bam
+│   │   ├── Sample_B.sorted.bam.bai
+│   │   ├── Sample_B.stats.txt
+│   │   ├── Sample_C.coverage.txt
+│   │   ├── Sample_C.flagstat.txt
+│   │   ├── Sample_C_R1.trimmed.fastq.gz -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/02_fastp/Sample_C_R1.trimmed.fastq.gz
+│   │   ├── Sample_C_R2.trimmed.fastq.gz -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/02_fastp/Sample_C_R2.trimmed.fastq.gz
+│   │   ├── Sample_C.sam
+│   │   ├── Sample_C.sorted.bam
+│   │   ├── Sample_C.sorted.bam.bai
+│   │   ├── Sample_C.stats.txt
+│   │   ├── Sample_D.coverage.txt
+│   │   ├── Sample_D.flagstat.txt
+│   │   ├── Sample_D_R1.trimmed.fastq.gz -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/02_fastp/Sample_D_R1.trimmed.fastq.gz
+│   │   ├── Sample_D_R2.trimmed.fastq.gz -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/analyses/02_fastp/Sample_D_R2.trimmed.fastq.gz
+│   │   ├── Sample_D.sam
+│   │   ├── Sample_D.sorted.bam
+│   │   ├── Sample_D.sorted.bam.bai
+│   │   └── Sample_D.stats.txt
+│   └── 04_bcftools
+│       ├── bam_list.txt
+│       ├── evaluate_snps_v4.py -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/check/check/evaluate_snps_v4.py
+│       ├── gentle_filtered.bcf
+│       ├── module2_data.filteredMQ40DP10.stats.txt
+│       ├── module2_data.filteredMQ40DP10.vcf.gz
+│       ├── module2_data.raw.stats.txt
+│       ├── module2_data.raw.vcf.gz
+│       ├── outdir
+│       │   ├── Sample_A_strict_false_negatives.tsv
+│       │   ├── Sample_A_strict_false_positives.tsv
+│       │   ├── Sample_A_strict_genotype_confusion.tsv
+│       │   ├── Sample_B_strict_false_negatives.tsv
+│       │   ├── Sample_B_strict_false_positives.tsv
+│       │   ├── Sample_B_strict_genotype_confusion.tsv
+│       │   ├── Sample_C_strict_false_negatives.tsv
+│       │   ├── Sample_C_strict_false_positives.tsv
+│       │   ├── Sample_C_strict_genotype_confusion.tsv
+│       │   ├── Sample_D_strict_false_negatives.tsv
+│       │   ├── Sample_D_strict_false_positives.tsv
+│       │   ├── Sample_D_strict_genotype_confusion.tsv
+│       │   └── summary_all_runs.tsv
+│       ├── sacCer3_multisample_variants.bcf.gz
+│       ├── sacCer3_multisample_variants.vcf.gz
+│       ├── stringent_filtered.bcf
+│       └── truth_snps.vcf -> /lustre/isaac24/proj/UTK0505/jpadill4/test2/check/check/truth_snps.vcf
+├── check
+│   └── check -> /lustre/isaac24/proj/UTK0505/test2/check
+├── reads
+│   ├── 02_fastp
+│   │   └── fastp_trimmed
+│   ├── fastqc_results
+│   │   ├── Sample_A_R1_fastqc.html
+│   │   ├── Sample_A_R1_fastqc.zip
+│   │   ├── Sample_A_R2_fastqc.html
+│   │   ├── Sample_A_R2_fastqc.zip
+│   │   ├── Sample_B_R1_fastqc.html
+│   │   ├── Sample_B_R1_fastqc.zip
+│   │   ├── Sample_B_R2_fastqc.html
+│   │   ├── Sample_B_R2_fastqc.zip
+│   │   ├── Sample_C_R1_fastqc.html
+│   │   ├── Sample_C_R1_fastqc.zip
+│   │   ├── Sample_C_R2_fastqc.html
+│   │   ├── Sample_C_R2_fastqc.zip
+│   │   ├── Sample_D_R1_fastqc.html
+│   │   ├── Sample_D_R1_fastqc.zip
+│   │   ├── Sample_D_R2_fastqc.html
+│   │   └── Sample_D_R2_fastqc.zip
+│   ├── multiqc_data
+│   │   ├── fastqc_adapter_content_plot.txt
+│   │   ├── fastqc_overrepresented_sequences_plot.txt
+│   │   ├── fastqc_per_base_n_content_plot.txt
+│   │   ├── fastqc_per_base_sequence_quality_plot.txt
+│   │   ├── fastqc_per_sequence_gc_content_plot_Counts.txt
+│   │   ├── fastqc_per_sequence_gc_content_plot_Percentages.txt
+│   │   ├── fastqc_per_sequence_quality_scores_plot.txt
+│   │   ├── fastqc_sequence_counts_plot.txt
+│   │   ├── fastqc_sequence_duplication_levels_plot.txt
+│   │   ├── fastqc-status-check-heatmap.txt
+│   │   ├── fastqc_top_overrepresented_sequences_table.txt
+│   │   ├── llms-full.txt
+│   │   ├── multiqc_citations.txt
+│   │   ├── multiqc_data.json
+│   │   ├── multiqc_fastqc.txt
+│   │   ├── multiqc_general_stats.txt
+│   │   ├── multiqc.log
+│   │   ├── multiqc.parquet
+│   │   ├── multiqc_software_versions.txt
+│   │   └── multiqc_sources.txt
+│   ├── multiqc_report.html
+│   └── reads -> /lustre/isaac24/proj/UTK0505/test2/reads
+└── ref
+    └── ref -> /lustre/isaac24/proj/UTK0505/test2/ref
 ```
 
 ### Results
