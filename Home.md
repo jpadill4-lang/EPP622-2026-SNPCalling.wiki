@@ -17,6 +17,9 @@ Repository URL: -
 ## Setup
 
 Create directory and symbolically link provided files.
+
+
+```bash
    #first check if the files are there
     for file in /lustre/isaac24/proj/UTK0505/jpadill4/test2/reads/reads/*fastq.gz
     do
@@ -31,9 +34,6 @@ mkdir /lustre/isaac24/proj/UTK0505/jpadill4/test2/ref
 ln -s /lustre/isaac24/proj/UTK0505/test2/ref
 ln -s /lustre/isaac24/proj/UTK0505/test2/check
 ln -s /lustre/isaac24/proj/UTK0505/test2/reads
-
-```bash
-commands
 ```
 
 ## Step 1: Quality Control (FastQC + MultiQC)
